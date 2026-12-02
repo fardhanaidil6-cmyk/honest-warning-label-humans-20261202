@@ -31,6 +31,8 @@ def write_entry(path):
         fh.write(LINE)
     # Read back and verify: a partial or failed write must fail loudly
     # instead of shipping a truncated entry.
+    if os.path.getsize(path) != len(LINE.encode("utf-8")):
+        raise SystemExit("entry.txt did not round-trip intact")
     with open(path, encoding="utf-8") as fh:
         if fh.read() != LINE:
             raise SystemExit("entry.txt did not round-trip intact")
